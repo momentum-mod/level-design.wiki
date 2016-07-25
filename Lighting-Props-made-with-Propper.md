@@ -10,13 +10,15 @@ The reason propper models fail to when being lit is because propper relies on te
 4. [Crowbar](https://developer.valvesoftware.com/wiki/Crowbar) (decompiling/compiling)
 5. [vtfedit](https://developer.valvesoftware.com/wiki/VTFEdit) (vmt creation)
 
-### Step 1
+### Step 0
+
+If you have the source files from propper you can skip this step. The files you need are *_ref.smd *_phys.smd and the *.qc file for the models you are fixing.
 
 Open up Crowbar and make sure you are one the decompiling tab. Once there, click the browse button upper right to pick the model you want to fix. Leave the other options the way they are and click the "decompile MDL file" button on the bottom left. You should now see some files in the "decompile 0.24" subfolder in the folder where your original compiled model was.
 
 ![](https://dl.dropboxusercontent.com/u/17419604/crowbar.png)
 
-### Step 2
+### Step 1
 
 Next open up Blender, and go to File > Import > Source Engine. Select the "<modelname>_reference.smd" file in the subfolder and import it. Go into edit mode and select all, open the image viewer and you should see the uv islands. You will probably get something ugly like this:
 
@@ -28,19 +30,19 @@ Notice how the uv islands are outside the texture region, this is what we want t
 
 We will replace these uvs with ones that are inside the texture region and we will replace the texture(s) with one that combines the textures and old uvs.
 
-### Step 3
+### Step 2
 
 We need to get the textures used for the model in order to bake them into a single lightmappable texture. First go to the materials tab in the properties window and mark down the name(s). We will need to use vtfedit to save image format versions of those textures. If the textures you used where a stock part of the game you are mapping for, you will need to use gcfscape to extract them. In vtfedit, open the vtf file you need to export. Export it any where you want.
 
 ![](https://dl.dropboxusercontent.com/u/17419604/export.png)
 
-### Step 4
+### Step 3
 
 Now, in the materials tab in the properties window, select each of the materials and add the texture you extracted. To do this, select the material and go to the textures tab in the properties window. Click the "+ New" button, then open the texture you extracted for the material.
 
 ![](https://dl.dropboxusercontent.com/u/17419604/texure.png)
 
-### Step 5
+### Step 4
 
 Next, while in edit mode, go the the Data section in the properties window. Add a uv map and name it something.
 
@@ -58,7 +60,7 @@ Now, in the image editor window, click the "New" button to create a blank image.
 
 You should now see a black background behind your uv islands.
 
-### Step 6
+### Step 5
 
 Now select all of the uv islands and keep them selected for this step. Go to the properties window and to the render tab. Open the bake section and change the mode to textures. Click bake and you should see the textures being baked onto the new image you created. Notice that the textures are all lined up like they should be.
 
@@ -70,19 +72,19 @@ Now go to Image > Save as image in the image editor window and save the baked im
 
 ![](https://dl.dropboxusercontent.com/u/17419604/mat.png)
 
-### Step 7
+### Step 6
 
 In the scene tab of the properties window, go to the Source Engine Export section. Specify the folder you decompiled your model to and also specify the bin folder for the game you are mapping for in the Engine Path box. Click the Export button and choose the model. 
 
 ![](https://dl.dropboxusercontent.com/u/17419604/bst.png)
 
-### Step 8
+### Step 7
 
 Now go back to Crowbar and switch to the compile tab. Select the .qc file that was generated during decompilation. Click compile. If you know how, you could change the name in the .qc file so you don't overwrite the old model.
 
 ![](https://dl.dropboxusercontent.com/u/17419604/qc.png)
 
-### Step 9
+### Step 8
 
 Finally, import your baked texture and save it to the materials/models folder where the materials for the propper model where saved. Create a vmt file for the texture and name the same as the material your chose in Blender.
 
