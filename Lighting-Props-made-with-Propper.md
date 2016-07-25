@@ -12,7 +12,7 @@ The reason propper models fail to when being lit is because propper relies on te
 
 ### Step 0
 
-If you have the source files from propper you can skip this step. The files you need are *_ref.smd *_phys.smd and the *.qc file for the models you are fixing. **Make sure you select the option for disabling normal mapping in propper_model options.**
+If you have the source files from propper you can skip this step. The files you need are *_ref.smd *_phys.smd and the *.qc file for the models you are fixing. *Make sure you select the option for disabling normal mapping in propper_model options.*
 
 Open up Crowbar and make sure you are one the decompiling tab. Once there, click the browse button upper right to pick the model you want to fix. Leave the other options the way they are and click the "decompile MDL file" button on the bottom left. You should now see some files in the "decompile 0.24" subfolder in the folder where your original compiled model was.
 
