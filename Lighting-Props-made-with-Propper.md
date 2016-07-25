@@ -22,7 +22,7 @@ Open up Crowbar and make sure you are one the decompiling tab. Once there, click
 
 ### Step 1
 
-Open up Blender, and go to File > Import > Source Engine. Select the *_ref.smd or *_reference.smd file in the subfolder and import it. Go into edit mode and select all, open the image viewer and you should see the uv islands. You will probably get something ugly like this:
+Open up Blender, and go to File > Import > Source Engine. Select the *_ref.smd or *_reference.smd file in the subfolder or from propper source folder and import it. Go into edit mode and select all, open the image viewer and you should see the uv islands. You will probably get something ugly like this:
 
 ![](https://dl.dropboxusercontent.com/u/17419604/uvs.png)
 
