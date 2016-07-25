@@ -86,9 +86,11 @@ Finally, import your baked texture and save it to the materials/models folder wh
 
 ![](https://dl.dropboxusercontent.com/u/17419604/final.png)
 
-At this point you should be ready to go. Load up hammer and place your prop_static, run with -StaticPropLighting in vrad options and the model should have lightmaps baked into it.
+At this point you should be ready to go. Load up hammer and place your prop_static, enable lightmapping on the prop by selecting yes in the dropdown next to "Generate and use lightmaps". Set the size of the lightmap texture that will be generated, there is a trade off here too, bigger size means bigger file but more quality. Run with -StaticPropLighting in vrad options and the model should have lightmaps baked into it.
 
+![](https://dl.dropboxusercontent.com/u/17419604/staticproplighting.png)
 
+You should get decent results off the bat, with some lights to tweak what it looks like you will have nicely lit props.
 
-
+![](https://dl.dropboxusercontent.com/u/17419604/beforeafter.jpg)
 
