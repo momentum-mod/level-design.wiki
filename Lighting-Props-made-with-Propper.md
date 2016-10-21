@@ -70,7 +70,7 @@ Now select all of the uv islands and keep them selected for this step. Go to the
 
 ![](https://dl.dropboxusercontent.com/u/17419604/baked.png)
 
-Now go to Image > Save as image in the image editor window and save the baked image somewhere. Add a new material and name it something good, like the name of the model. This This will become the name of your vmt file. Now change to edit mode and select the model, click the "assign" button the material tab while you have the new material selected. At this point, you can optionally add a texture to the material that is the image you saved previously to see that everything is working fine. If your texture is completely black, check the "shadeless" box in the materials tab. 
+Now go to Image > Save as image in the image editor window and save the baked image somewhere. Add a new material and name it something good, like the name of the model. This This will become the name of your vmt file. !!Now change to edit mode and select the model, click the "assign" button the material tab while you have the new material selected!!. At this point, you can optionally add a texture to the material that is the image you saved previously to see that everything is working fine. If your texture is completely black, check the "shadeless" box in the materials tab. 
 
 ![](https://dl.dropboxusercontent.com/u/17419604/mat.png)
 
