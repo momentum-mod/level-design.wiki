@@ -1,5 +1,7 @@
 This page lays out the process by which you can bake lightmaps onto props in Counter Strike Source or any other Source 2013 based game. The reason this is useful is to increase the fidelity of generated models to make them a more viable option for mappers. The main audience for this article are surf mappers who use propper to convert world brushes into models. Using this process you will be able to fix the propper models to be able to support lightmapping without doing any manual uv unwrapping. 
 
+**UPDATE**: I forgot to include an important stage out of step 5. You have to actually apply the material to the model for the baked texture to work. If you had trouble getting this to work until now, this might be why.
+
 This lays out only what I did to achieve the goal, there are many different ways to achieve the same results. Take what you can from this and use it to your own advantage.
 
 The reason propper models fail to when being lit is because propper relies on texture tiling when creating uv islands. This means the each of the islands are all separated and outside the actual texture region. In addition, propper will compile multiple materials into the model. This is impossible to lightmap since the only one texture is made while baking lightmaps. What we need to do is combine all of the textures into one such that each uv island is inside the texture region. There is a way to do this using Blender by: decompiling, baking a uv texture, and then recompiling. The tools you will need and ones that are suggested are:
@@ -19,8 +21,6 @@ If you have the source files from propper you can skip this step. The files you 
 Open up Crowbar and make sure you are one the decompiling tab. Once there, click the browse button upper right to pick the model you want to fix. Leave the other options the way they are and click the "decompile MDL file" button on the bottom left. You should now see some files in the "decompile 0.24" subfolder in the folder where your original compiled model was.
 
 ![](https://dl.dropboxusercontent.com/u/17419604/crowbar.png)
-
-**UPDATE**: I forgot to include an important stage out of step 5. You have to actually apply the material to the model for the baked texture to work. If you had trouble getting this to work until now, this might be why.
 
 ### Step 1
 
