@@ -20,13 +20,13 @@ If you have the source files from propper you can skip this step. The files you 
 
 Open up Crowbar and make sure you are one the decompiling tab. Once there, click the browse button upper right to pick the model you want to fix. Leave the other options the way they are and click the "decompile MDL file" button on the bottom left. You should now see some files in the "decompile 0.24" subfolder in the folder where your original compiled model was.
 
-![](http://imgur.com/Q6ammYB)
+![](http://imgur.com/Q6ammYB.png)
 
 ### Step 1
 
 Open up Blender, and go to File > Import > Source Engine. Select the *_ref.smd or *_reference.smd file in the subfolder or from propper source folder and import it. Go into edit mode and select all, open the image viewer and you should see the uv islands. You will probably get something ugly like this:
 
-![](http://imgur.com/GwQ05ja)
+![](http://imgur.com/GwQ05ja.png)
 
 Notice how the uv islands are outside the texture region, this is what we want to correct:
 
