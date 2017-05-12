@@ -30,7 +30,7 @@ Open up Blender, and go to File > Import > Source Engine. Select the *_ref.smd o
 
 Notice how the uv islands are outside the texture region, this is what we want to correct:
 
-![](http://imgur.com/GSeEPze)
+![](http://imgur.com/GSeEPze.png)
 
 We will replace these uvs with ones that are inside the texture region and we will replace the texture(s) with one that combines the textures and old uvs.
 
@@ -38,29 +38,29 @@ We will replace these uvs with ones that are inside the texture region and we wi
 
 We need to get the textures used for the model in order to bake them into a single lightmappable texture. First go to the materials tab in the properties window and mark down the name(s). We will need to use vtfedit to save image format versions of those textures. If the textures you used where a stock part of the game you are mapping for, you will need to use gcfscape to extract them. In vtfedit, open the vtf file you need to export. Export it any where you want.
 
-![](http://imgur.com/wvuhA2a)
+![](http://imgur.com/wvuhA2a.png)
 
 ### Step 3
 
 Now, in the materials tab in the properties window, select each of the materials and add the texture you extracted. To do this, select the material and go to the textures tab in the properties window. Click the "+ New" button, then open the texture you extracted for the material.
 
-![](http://imgur.com/jF5KQKx)
+![](http://imgur.com/jF5KQKx.png)
 
-### Step 4
+## Step 4
 
 Next, while in edit mode, go the the Data section in the properties window. Add a uv map and name it something.
 
-![](http://imgur.com/cD6qigV)
+![](http://imgur.com/cD6qigV.png)
 
 Now in the edit window, go to Mesh > UV Unwrap > Smart Unwrap Project. Your uv map should look something like this:
 
-![](http://imgur.com/Nhhz8j1)
+![](http://imgur.com/Nhhz8j1.png)
 
 The textures on your model will look a little weird right now but they will be fixed in the next step.
 
 Now, in the image editor window, click the "New" button to create a blank image. Name it something and pick the size you want. The size you choose is important since it will determine the end quality of the texture, higher size is better quality but higher file size.
 
-![](http://imgur.com/KriwHgT)
+![](http://imgur.com/KriwHgT.png)
 
 You should now see a black background behind your uv islands.
 
@@ -68,37 +68,36 @@ You should now see a black background behind your uv islands.
 
 Now select all of the uv islands and keep them selected for this step. Go to the properties window and to the render tab. Open the bake section and change the mode to textures. Click bake and you should see the textures being baked onto the new image you created. Notice that the textures are all lined up like they should be.
 
-![](http://imgur.com/LJTBDgh)
+![](http://imgur.com/LJTBDgh.png)
 
-![](http://imgur.com/9DmZgNN)
+![](http://imgur.com/9DmZgNN.png)
 
 Now go to Image > Save as image in the image editor window and save the baked image somewhere. Add a new material and name it something good, like the name of the model. This This will become the name of your vmt file. **Now change to edit mode and select the model, click the "assign" button the material tab while you have the new material selected**. At this point, you can optionally add a texture to the material that is the image you saved previously to see that everything is working fine. If your texture is completely black, check the "shadeless" box in the materials tab. 
 
-![](http://imgur.com/PHKTwCG)
+![](http://imgur.com/PHKTwCG.png)
 
 ### Step 6
 
 In the scene tab of the properties window, go to the Source Engine Export section. Specify the folder you decompiled your model to and also specify the bin folder for the game you are mapping for in the Engine Path box. Click the Export button and choose the model. 
 
-![](http://imgur.com/Qy1FJSV)
+![](http://imgur.com/Qy1FJSV.png)
 
 ### Step 7
 
 Now go back to Crowbar and switch to the compile tab. Select the .qc file that was generated during decompilation. Click compile. If you know how, you could change the name in the .qc file so you don't overwrite the old model.
 
-![](http://imgur.com/Ds5ZID6)
+![](http://imgur.com/Ds5ZID6.png)
 
 ### Step 8
 
 Finally, import your baked texture and save it to the materials/models folder where the materials for the propper model where saved. Create a vmt file for the texture and name the same as the material your chose in Blender.
 
-![](http://imgur.com/RFkM90c)
+![](http://imgur.com/RFkM90c.png)
 
 At this point you should be ready to go. Load up hammer and place your prop_static, enable lightmapping on the prop by selecting yes in the dropdown next to "Generate and use lightmaps". Set the size of the lightmap texture that will be generated, there is a trade off here too, bigger size means bigger file but more quality. Run with -StaticPropLighting in vrad options and the model should have lightmaps baked into it.
 
-![](http://imgur.com/tsL2W5v)
+![](http://imgur.com/tsL2W5v.png)
 
 You should get decent results off the bat, with some lights to tweak what it looks like you will have nicely lit props.
 
-![](http://imgur.com/sZS0Y6R)
-
+![](http://imgur.com/sZS0Y6R.png)
