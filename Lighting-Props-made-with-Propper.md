@@ -1,8 +1,3 @@
->___UPDATE:  
-I forgot to include an important stage out of Step 5.  
-You have to actually apply the material to the model for the baked texture to work. If you had trouble getting this to work until now, this might be why.___
-
----
 # Table of Contents
 * [Step 0](#step-0)
 * [Step 1](#step-1)
@@ -15,30 +10,34 @@ You have to actually apply the material to the model for the baked texture to wo
 * [Step 8](#step-8)
 ---
 
-This page lays out the process by which you can bake lightmaps onto props in *Counter-Strike: Source* or any other Source 2013-based game.  
-The reason this is useful is to increase the fidelity of generated models to make them a more viable option for mappers.  
-The main audience for this article are surf mappers who use Propper to convert world brushes into models.  
-Using this process you will be able to fix the Propper models to be able to support lightmapping without doing any manual UV unwrapping. 
+>___This Article lays out the process by which you can bake lightmaps onto props in Counter-Strike: Source or any other Source 2013-based game.___  
 
-This lays out only what I did to achieve the goal, there are many different ways to achieve the same results.  
-Take what you can from this and use it to your own advantage.
+>___This lays out only what I did to achieve the goal, there are many ways to achieve the same results.___  
+>___Take what you can from this and use it to your own advantage.___    
+ 
+>___The tools you will need and ones that are suggested are:___
+>* [Propper](https://developer.valvesoftware.com/wiki/Propper) (Generating Models)  
+>* [Blender](https://www.blender.org/) (Fixing UVs)  
+>* [Blender Source Tools](https://developer.valvesoftware.com/wiki/Blender_Source_Tools)  
+>* [Crowbar](https://developer.valvesoftware.com/wiki/Crowbar) (Decompiling/Compiling)  
+>* [VTFEdit](https://developer.valvesoftware.com/wiki/VTFEdit) (`.vmt` creation) 
 
-The reason Propper models fail to when being lit is because Propper relies on texture tiling when creating UV islands.  
-This means the each of the islands are all separated and outside the actual texture region.  
 
-In addition, Propper will compile multiple materials into the model.  
-This is impossible to lightmap since the only one texture is made while baking lightmaps.  
+This can be useful for increasing the fidelity of generated models and to make them a more viable option for mappers.  
+The main audience for this article is surf mappers who use Propper to convert world brushes into models, mainly the ramps themselves.  
+This process will allow your Propper models to support lightmapping without any manual UV edits.
 
-What we need to do is combine all of the textures into one such that each UV island is inside the texture region.  
-There is a way to do this using Blender by: Decompiling, baking a UV texture, and then recompiling.  
+The reason Propper models do not lightmap correctly by default is because they use tiling textures, which involve the UVs going outside of the texture region where lightmaps are created.
 
-The tools you will need and ones that are suggested are:
+In addition, Propper will compile multiple materials into the model, we can only use one for lightmapping.
+To get around this, we adjust the UVs of the model into the texture region so that we can bake all the textures down into one that’s inside the lightmap’s texture region and thus able to be lightmapped correctly.
 
-* [Propper](https://developer.valvesoftware.com/wiki/Propper) (Generating Models)  
-* [Blender](https://www.blender.org/) (Fixing UVs)  
-* [Blender Source Tools](https://developer.valvesoftware.com/wiki/Blender_Source_Tools)  
-* [Crowbar](https://developer.valvesoftware.com/wiki/Crowbar) (Decompiling/Compiling)  
-* [VTFEdit](https://developer.valvesoftware.com/wiki/VTFEdit) (`.vmt` creation) 
+There is a way to do this using Blender by:  
+1. Decompiling  
+2. Baking a UV texture  
+3. Recompiling  
+
+
 
 >___If the textures you used were a stock part of the game you are mapping for, you will need to use [GCFScape](https://developer.valvesoftware.com/wiki/GCFScape) to extract them.___  
 
@@ -89,7 +88,7 @@ We need to get the textures used for the model in order to bake them into a sing
 First go to the Materials tab in the Properties window and mark down the name(s).  
 
 We will need to use VTFEdit to save image format versions of those textures.  
-In VTFEdit, open the `.VTF` file you need to export. Export it anywhere you want.
+In VTFEdit, open the `.vtf` file you need to export. Export it anywhere you want.
 
 ![](http://imgur.com/wvuhA2a.png)
 >[**Back to the Table of Contents**](#table-of-contents)
@@ -117,11 +116,11 @@ Your UV map should look something like this:
 
 ![](http://imgur.com/Nhhz8j1.png)
 
-The textures on your model will look a little weird right now but they will be fixed in the next step.
+>___The textures on your model will look a little weird right now but they will be fixed in the next step.___  
 
 Now, in the image editor window, click the **New** button to create a blank image.  
 Name it something and pick the size you want.  
-The size you choose is important since it will determine the end quality of the texture, higher size is better quality but higher file size.
+>___The size you choose is important since it'll determine the end quality of the texture, higher size is better quality but higher file size.___  
 
 ![](http://imgur.com/KriwHgT.png)
 
@@ -143,10 +142,12 @@ Notice that the textures are all lined up like they should be.
 
 Now go to ***Image > Save as image*** in the image editor window and save the baked image somewhere.  
 Add a new material and name it something good, like the name of the model.  
-This will become the name of your `.VMT` file.  
-Now change to edit mode and select the model, click the "assign" button the material tab while you have the new material selected.  
-At this point, you can optionally add a texture to the material that is the image you saved previously to see that everything is working fine.  
-If your texture is completely black, check the "shadeless" box in the materials tab. 
+This will become the name of your `.vmt` file.  
+Now change to Edit mode and select the model, click the **"Assign"** button in the Material tab whilst you have the new material selected.  
+
+>___At this point, you can optionally add the image you saved previously as a texture to check it works.___  
+
+If your texture is completely black, check the **"Shadeless"** box in the materials tab. 
 
 ![](http://imgur.com/PHKTwCG.png)
 >[**Back to the Table of Contents**](#table-of-contents)
@@ -154,9 +155,9 @@ If your texture is completely black, check the "shadeless" box in the materials 
 
 ## Step 6
 
-In the scene tab of the properties window, go to the Source Engine Export section.  
-Specify the folder you decompiled your model to and also specify the bin folder for the game you are mapping for in the Engine Path box.  
-Click the Export button and choose the model. 
+In the scene tab of the Properties window, go to the **Source Engine Export** section.  
+Specify the folder you decompiled your model to and also specify the `/bin` folder for the game you're mapping for in the **Engine Path** box.  
+Click the **Export** button and choose the model. 
 
 ![](http://imgur.com/Qy1FJSV.png)
 >[**Back to the Table of Contents**](#table-of-contents)
@@ -164,8 +165,10 @@ Click the Export button and choose the model.
 
 ## Step 7
 
-Now go back to Crowbar and switch to the compile tab. Select the `.QC` file that was generated during decompilation.  
-Click compile. If you know how, you could change the name in the .`.QC` file so you don't overwrite the old model.
+Now go back to Crowbar and switch to the Compile tab. Select the `.qc` file that was generated during decompilation.  
+Click compile.  
+
+>___If you know how, you could change the name in the .`.qc` file so you don't overwrite the old model.___  
 
 ![](http://imgur.com/Ds5ZID6.png)
 >[**Back to the Table of Contents**](#table-of-contents)
@@ -173,14 +176,14 @@ Click compile. If you know how, you could change the name in the .`.QC` file so 
 
 ## Step 8
 
-Finally, import your baked texture and save it to the materials/models folder where the materials for the Propper model where saved.  
-Create a `.VMT` file for the texture and name the same as the material your chose in Blender.
+Finally, import your baked texture and save it to the `materials/models` folder where the materials for the Propper model were saved.  
+Create a `.vmt` file for the texture and name the same as the material your chose in Blender.
 
 ![](http://imgur.com/RFkM90c.png)
 
 At this point you should be ready to go.  
 
-Load up Hammer and place your `prop_static`, enable lightmapping on the prop by selecting *Yes* in the dropdown next to *"Generate and use lightmaps"*.  
+Load up Hammer and place your `prop_static`, enable lightmapping on the prop by selecting *Yes* in the dropdown next to **"Generate and use lightmaps"**.  
 Set the size of the lightmap texture that will be generated, there is a trade off here too, bigger size means bigger file but more quality.  
 Run with `-StaticPropLighting` in VRAD options and the model should have lightmaps baked into it.
 
